@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+    /* Ambient Background Animations */
+    @keyframes pulseGlow {
+        0% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+        100% { transform: translateX(-50%) scale(1.15); opacity: 0.7; }
+    }
+
+    @keyframes floatCard {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Target the main container to act as our deep dark background */
+    .container-xxl {
+        background-color: #050507 !important;
+        font-family: 'Inter', sans-serif;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    /* Ambient Red Glow */
+    .container-xxl::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 0%, rgba(0,0,0,0) 70%);
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        pointer-events: none;
+        animation: pulseGlow 6s infinite alternate ease-in-out;
+    }
+
+    /* Transform .bg-secondary into a Premium Glassmorphism Card */
+    .bg-secondary {
+        background: rgba(18, 20, 24, 0.75) !important;
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-top: 2px solid #ef4444 !important;
+        border-radius: 1.5rem !important;
+        box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 
+                    0 0 50px rgba(220, 38, 38, 0.05) !important;
+        animation: floatCard 6s ease-in-out infinite;
+    }
+
+    /* Transform the Badge (.bg-dark.text-primary) */
+    .bg-dark.text-primary {
+        background: rgba(220, 38, 38, 0.1) !important;
+        color: #ef4444 !important;
+        border: 1px solid rgba(220, 38, 38, 0.2) !important;
+        border-radius: 50px !important;
+        font-size: 0.75rem !important;
+        font-family: 'Inter', sans-serif;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.1);
+    }
+
+    /* Transform the Title (h1) */
+    h1.text-uppercase {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        font-size: 2.5rem;
+        letter-spacing: 1.5px;
+        background: linear-gradient(to right, #ffffff, #9ca3af);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    }
+
+    /* Subtitle and Text */
+    p.mb-4 { color: #9ca3af !important; }
+    label.text-white { color: #9ca3af !important; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+
+    /* Transform Inputs (.form-control.bg-transparent) */
+    .form-control.bg-transparent {
+        border-radius: 0.75rem !important;
+        border: 1px solid rgba(255, 255, 255, 0.04) !important;
+        background-color: rgba(0, 0, 0, 0.4) !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+        color: #f3f4f6 !important;
+        padding: 1rem !important;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Input Focus State */
+    .form-control.bg-transparent:focus {
+        border-color: rgba(239, 68, 68, 0.6) !important;
+        background-color: rgba(15, 17, 21, 0.9) !important;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 
+                    0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+        transform: translateY(-2px);
+    }
+
+    /* Form Floating Labels Fix */
+    .form-floating > label {
+        color: #6b7280 !important;
+        padding-left: 1rem !important;
+    }
+    .form-control:focus ~ label, 
+    .form-control:not(:placeholder-shown) ~ label {
+        color: #ef4444 !important;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem) !important;
+    }
+
+    /* File Upload Button Styling */
+    input[type="file"]::file-selector-button {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: #e5e7eb;
+        padding: 8px 16px;
+        border-radius: 8px;
+        margin-right: 15px;
+        transition: 0.3s;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    input[type="file"]::file-selector-button:hover {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: #ef4444;
+        color: #ef4444;
+    }
+
+    /* Transform Primary Button */
+    .btn-primary {
+        background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        border-radius: 0.75rem !important;
+        color: white !important;
+        font-weight: 800 !important;
+        font-family: 'Inter', sans-serif;
+        letter-spacing: 2px !important;
+        text-transform: uppercase;
+        box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.5) !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        position: relative;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+    .btn-primary:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 20px 40px -5px rgba(239, 68, 68, 0.7) !important;
+        border-color: rgba(255,255,255,0.3) !important;
+    }
+
+    /* Transform Alert */
+    .alert-danger {
+        background: rgba(239, 68, 68, 0.1) !important;
+        color: #ef4444 !important;
+        border: 1px solid rgba(239, 68, 68, 0.2) !important;
+        border-radius: 0.75rem !important;
+        font-weight: 600;
+        box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.05);
+    }
+
+    /* Login Link */
+    a.text-primary {
+        color: #ef4444 !important;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding-left: 5px;
+    }
+    a.text-primary:hover {
+        color: #f87171 !important;
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+</style>
+
+<div class="container-xxl py-5 d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="container">
+        <div class="row g-0 justify-content-center">
+
+            <div class="col-lg-6 col-md-8 wow fadeIn" data-wow-delay="0.1s">
+                <div class="bg-secondary p-5">
+
+                    <p class="d-inline-block bg-dark text-primary py-2 px-4 mb-3" 
+                       style="font-size: 18px; font-weight: 600;">
+                        User Signup
+                    </p>
+
+                    <h1 class="text-uppercase mb-4">Create Account</h1>
+                    <p class="mb-4">Fill the details below to register.</p>
+
+                    {% if message %}
+                    <div class="alert alert-danger text-center">
+                        {{ message }}
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text"
+                                           name="name"
+                                           class="form-control bg-transparent"
+                                           id="name"
+                                           placeholder="Name"
+                                           pattern="^[A-Za-z ]+$"
+                                           title="Name should contain only letters and spaces"
+                                           required>
+                                    <label for="name">Full Name</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="email"
+                                           name="email"
+                                           class="form-control bg-transparent"
+                                           id="email"
+                                           placeholder="Email"
+                                           pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                                           title="Enter a valid email address"
+                                           required>
+                                    <label for="email">Email</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="tel"
+                                           name="phone"
+                                           class="form-control bg-transparent"
+                                           id="phone"
+                                           placeholder="Phone"
+                                           pattern="[6-9]{1}[0-9]{9}"
+                                           maxlength="10"
+                                           title="Phone number must start with 6-9 and contain 10 digits"
+                                           required>
+                                    <label for="phone">Phone</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea name="address"
+                                              class="form-control bg-transparent"
+                                              id="address"
+                                              placeholder="Address"
+                                              style="height: 100px"
+                                              minlength="5"
+                                              required></textarea>
+                                    <label for="address">Address</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="text-white mb-2">Upload Image</label>
+                                <input type="file"
+                                       name="image"
+                                       class="form-control bg-transparent"
+                                       accept="image/*"
+                                       required>
+                            </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <input type="text"
+                                    name="username"
+                                    class="form-control bg-transparent"
+                                    id="username"
+                                    placeholder="Username"
+                                    pattern="^[A-Za-z0-9]{4,20}$"
+                                    title="Username must be 4-20 characters and contain only letters and numbers"
+                                    required>
+                                <label for="username">Username</label>
+                            </div>
+                        </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="password"
+                                           name="password"
+                                           class="form-control bg-transparent"
+                                           id="password"
+                                           placeholder="Password"
+                                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                                           title="Password must contain at least 8 characters, including uppercase, lowercase and a number"
+                                           required>
+                                    <label for="password">Password</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">
+                                    Register
+                                </button>
+                            </div>
+
+                            <div class="col-12 text-center mt-4">
+                                <small class="text-white">
+                                    Already have an account?
+                                    <a href="/login" class="text-primary">Login</a>
+                                </small>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

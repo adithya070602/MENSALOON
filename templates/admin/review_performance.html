@@ -1,0 +1,346 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    /* Core Theme (Ultra Pro Max System) */
+    .ultra-bg {
+        background-color: #0b0c10;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .ultra-bg::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.05) 0%, rgba(0,0,0,0) 70%);
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .ultra-card {
+        background: rgba(22, 24, 29, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-top: 2px solid #dc2626;
+        border-radius: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 
+                    0 0 40px rgba(220, 38, 38, 0.03);
+        overflow: hidden;
+    }
+
+    .ultra-title {
+        background: linear-gradient(to right, #ffffff, #9ca3af);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 1.1rem;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+    }
+    .section-title i {
+        color: #dc2626;
+        font-size: 1.3rem;
+    }
+
+    /* Table Enhancements */
+    .ultra-table {
+        color: #e5e7eb;
+        border-collapse: separate;
+        border-spacing: 0 10px; /* Floating rows effect */
+        margin-top: -10px;
+    }
+    
+    .ultra-table thead th {
+        border-bottom: none;
+        color: #6b7280;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        padding: 1rem;
+        background: transparent;
+    }
+
+    .ultra-table tbody tr {
+        background: #111318;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 
+                    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .ultra-table tbody tr:hover {
+        background: #1a1d24;
+        transform: translateY(-2px) scale(1.005);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 
+                    inset 0 1px 0 rgba(220, 38, 38, 0.1);
+    }
+
+    .ultra-table td {
+        padding: 1rem;
+        border: none;
+        vertical-align: middle;
+    }
+
+    .ultra-table tbody td:first-child { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+    .ultra-table tbody td:last-child { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+
+    /* Badges & Pills */
+    .rating-pill {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 0.85rem;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+    }
+
+    .staff-badge {
+        color: #3b82f6;
+        font-weight: 700;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 0.4rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+
+    .workload-badge {
+        background: rgba(255, 255, 255, 0.05);
+        color: #e5e7eb;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.4rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+
+    /* Feedback Scroll */
+    .feedback-scroll {
+        max-width: 280px;
+        max-height: 70px;
+        overflow-y: auto;
+        font-size: 0.85rem;
+        color: #9ca3af;
+        text-align: left;
+        line-height: 1.5;
+        background: #0f1115;
+        padding: 10px 12px;
+        border-radius: 8px;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        font-style: italic;
+    }
+    .feedback-scroll::-webkit-scrollbar { width: 4px; }
+    .feedback-scroll::-webkit-scrollbar-track { background: transparent; }
+    .feedback-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+    .feedback-scroll::-webkit-scrollbar-thumb:hover { background: rgba(220, 38, 38, 0.5); }
+
+    /* Custom Progress Bars */
+    .progress-container { margin-top: 8px; }
+    .ultra-progress {
+        height: 6px;
+        background-color: #0f1115;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .ultra-progress-bar {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 1s ease-in-out;
+    }
+    .bg-excellent { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+    .bg-average { background: linear-gradient(90deg, #f59e0b, #fbbf24); box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+    .bg-needs-improvement { background: linear-gradient(90deg, #ef4444, #f87171); box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+</style>
+
+<div class="container-fluid py-5 ultra-bg" style="min-height: 100vh;">
+    <div class="container-xxl">
+        
+        <div class="text-center mb-5">
+            <span class="d-inline-flex align-items-center py-2 px-4 mb-3 rounded-pill text-uppercase" style="font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; background: rgba(220, 38, 38, 0.1); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.2);">
+                <i class="bi bi-bar-chart-fill me-2"></i>Analytics
+            </span>
+            <h2 class="ultra-title text-uppercase mb-2">Review & Staff Performance</h2>
+            <p class="text-muted" style="font-size: 0.95rem;">Comprehensive audit of customer feedback and employee efficiency.</p>
+        </div>
+
+        <div class="mb-5">
+            <h4 class="section-title"><i class="bi bi-chat-right-quote-fill"></i> Latest Customer Feedback</h4>
+            
+            <div class="ultra-card p-4">
+                <div class="table-responsive" style="overflow-x: auto; padding-bottom: 10px;">
+                    <table class="table ultra-table text-center w-100 mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-start ps-4">Customer</th>
+                                <th>Service Type</th>
+                                <th>Handled By</th>
+                                <th>Rating</th>
+                                <th class="text-start">Detailed Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in reviews %}
+                            <tr>
+                                <td class="text-start ps-4">
+                                    <div class="fw-bolder text-white" style="font-size: 0.95rem;">{{ r.user.user.first_name }}</div>
+                                    <div style="color: #6b7280; font-size: 0.8rem;">{{ r.user.user.email }}</div>
+                                </td>
+                                
+                                <td>
+                                    <span style="color: #d1d5db; font-size: 0.9rem;">{{ r.service.service_name }}</span>
+                                </td>
+                                
+                                <td>
+                                    {% if r.staff %}
+                                        <span class="staff-badge">
+                                            <i class="bi bi-person-badge me-2"></i>{{ r.staff.user.first_name }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted" style="font-style: italic; font-size: 0.85rem;">Unassigned</span>
+                                    {% endif %}
+                                </td>
+                                
+                                <td>
+                                    <div class="rating-pill">
+                                        <i class="bi bi-star-fill"></i> {{ r.rating }}
+                                    </div>
+                                </td>
+                                
+                                <td class="text-start">
+                                    <div class="feedback-scroll">
+                                        "{{ r.feedback }}"
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="py-5">
+                                    <div class="text-center py-4">
+                                        <i class="bi bi-chat-square-text text-muted mb-3 d-block" style="font-size: 3rem; opacity: 0.5;"></i>
+                                        <h5 class="text-white mt-3 fw-bold">No Reviews Yet</h5>
+                                        <p class="text-muted mb-0">Customer feedback will appear here once submitted.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5">
+            <h4 class="section-title"><i class="bi bi-trophy-fill"></i> Staff Performance Rankings</h4>
+            
+            <div class="ultra-card p-4">
+                <div class="table-responsive" style="overflow-x: auto; padding-bottom: 10px;">
+                    <table class="table ultra-table text-center w-100 mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-start ps-4">Staff Member</th>
+                                <th>Workload</th>
+                                <th>Average Rating</th>
+                                <th>Total Reviews</th>
+                                <th class="text-start" style="width: 250px;">Performance Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in staff_stats %}
+                            <tr>
+                                <td class="text-start ps-4">
+                                    <span class="fw-bolder text-white" style="font-size: 1.05rem;">{{ s.user.first_name }}</span>
+                                </td>
+                                
+                                <td>
+                                    <span class="workload-badge">{{ s.total_services }} Bookings</span>
+                                </td>
+                                
+                                <td>
+                                    {% if s.avg_rating %}
+                                        <div class="rating-pill">
+                                            <i class="bi bi-star-fill"></i> {{ s.avg_rating|floatformat:1 }}
+                                        </div>
+                                    {% else %}
+                                        <span class="text-muted small">No Data</span>
+                                    {% endif %}
+                                </td>
+                                
+                                <td>
+                                    <span style="color: #9ca3af; font-size: 0.85rem;">{{ s.total_reviews }} submissions</span>
+                                </td>
+                                
+                                <td class="text-start pe-4">
+                                    {% if s.avg_rating %}
+                                        {% if s.avg_rating >= 4.5 %}
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="text-success fw-bolder" style="font-size: 0.75rem; letter-spacing: 1px;"><i class="bi bi-award-fill me-1"></i> EXCELLENT</span>
+                                            </div>
+                                            <div class="ultra-progress"><div class="ultra-progress-bar bg-excellent" style="width: 100%"></div></div>
+                                            
+                                        {% elif s.avg_rating >= 3 %}
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="text-warning fw-bolder" style="font-size: 0.75rem; letter-spacing: 1px;">AVERAGE</span>
+                                            </div>
+                                            <div class="ultra-progress"><div class="ultra-progress-bar bg-average" style="width: 65%"></div></div>
+                                            
+                                        {% else %}
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="text-danger fw-bolder" style="font-size: 0.75rem; letter-spacing: 1px;">NEEDS IMPROVEMENT</span>
+                                            </div>
+                                            <div class="ultra-progress"><div class="ultra-progress-bar bg-needs-improvement" style="width: 35%"></div></div>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted small" style="font-style: italic;">Awaiting feedback</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="py-5">
+                                    <div class="text-center py-4">
+                                        <i class="bi bi-person-lines-fill text-muted mb-3 d-block" style="font-size: 3rem; opacity: 0.5;"></i>
+                                        <h5 class="text-white mt-3 fw-bold">No Staff Data Found</h5>
+                                        <p class="text-muted mb-0">Performance metrics will generate once staff begin completing bookings.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

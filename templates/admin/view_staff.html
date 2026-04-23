@@ -1,0 +1,283 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    /* Core Theme (Matching the Add Service page) */
+    .ultra-bg {
+        background-color: #0b0c10;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .ultra-bg::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.05) 0%, rgba(0,0,0,0) 70%);
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .ultra-card {
+        background: rgba(22, 24, 29, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-top: 2px solid #dc2626;
+        border-radius: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 
+                    0 0 40px rgba(220, 38, 38, 0.03);
+        overflow: hidden;
+    }
+
+    .ultra-title {
+        background: linear-gradient(to right, #ffffff, #9ca3af);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    /* Table Enhancements */
+    .ultra-table {
+        color: #e5e7eb;
+        border-collapse: separate;
+        border-spacing: 0 8px; /* Creates gaps between rows */
+        margin-top: -8px;
+    }
+    
+    .ultra-table thead th {
+        border-bottom: none;
+        color: #6b7280;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        padding: 1rem;
+        background: transparent;
+    }
+
+    .ultra-table tbody tr {
+        background: #111318;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 
+                    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .ultra-table tbody tr:hover {
+        background: #1a1d24;
+        transform: translateY(-2px) scale(1.005);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 
+                    inset 0 1px 0 rgba(220, 38, 38, 0.1);
+    }
+
+    .ultra-table td {
+        padding: 1rem;
+        border: none;
+        vertical-align: middle;
+    }
+
+    /* First and last td rounding for floating rows */
+    .ultra-table tbody td:first-child { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+    .ultra-table tbody td:last-child { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+
+    /* Imagery */
+    .staff-avatar {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid rgba(220, 38, 38, 0.4);
+        padding: 2px;
+        background: #0b0c10;
+        transition: all 0.3s ease;
+    }
+    .ultra-table tbody tr:hover .staff-avatar {
+        border-color: #ef4444;
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+    }
+
+    .proof-preview {
+        width: 60px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease;
+        cursor: pointer;
+    }
+    .proof-preview:hover {
+        transform: scale(1.5);
+        z-index: 10;
+        position: relative;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Status Badges */
+    .badge-soft {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .status-available {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .status-available::before {
+        content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+    }
+
+    .status-unavailable {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .status-unavailable::before {
+        content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ef4444;
+        box-shadow: 0 0 8px #ef4444;
+    }
+
+    .spec-badge {
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Action Buttons */
+    .btn-reject {
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 0.5rem;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-reject:hover {
+        background: #dc2626;
+        color: white;
+        border-color: #dc2626;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+        transform: translateY(-2px);
+    }
+
+</style>
+
+<div class="container-fluid py-5 ultra-bg" style="min-height: 100vh;">
+    <div class="container-xxl">
+
+        {% if message %}
+        <div class="alert alert-dismissible fade show text-center rounded-3 border-0 shadow-sm mx-auto" style="max-width: 600px; background: rgba(220, 38, 38, 0.1); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.2);" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+
+        <div class="text-center mb-5">
+            <h2 class="ultra-title text-uppercase mb-2">Staff Directory</h2>
+            <p class="text-muted" style="font-size: 0.95rem;">Manage your team members and their availability.</p>
+        </div>
+
+        <div class="ultra-card p-4">
+            <div class="table-responsive" style="overflow-x: auto; padding-bottom: 10px;">
+                
+                <table class="table ultra-table text-center w-100 mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">Photo</th>
+                            <th class="text-start">Name & Email</th>
+                            <th>Contact</th>
+                            <th>Address</th>
+                            <th>Specialty</th>
+                            <th>Status</th>
+                            <th>ID Proof</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in staff %}
+                        <tr>
+                            <td>
+                                <img src="{{ i.image.url }}" class="staff-avatar" alt="Staff Photo">
+                            </td>
+
+                            <td class="text-start">
+                                <div class="fw-bolder text-white" style="font-size: 0.95rem;">{{ i.user.first_name }}</div>
+                                <div style="color: #6b7280; font-size: 0.8rem;">{{ i.user.email }}</div>
+                            </td>
+
+                            <td style="color: #d1d5db; font-size: 0.9rem;">
+                                {{ i.phone }}
+                            </td>
+
+                            <td style="color: #9ca3af; font-size: 0.85rem; max-width: 150px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="{{ i.address }}">
+                                <i class="bi bi-geo-alt me-1"></i>{{ i.address }}
+                            </td>
+
+                            <td>
+                                <span class="badge-soft spec-badge">
+                                    {{ i.specialization }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if i.availability == "Available" %}
+                                    <span class="badge-soft status-available">Available</span>
+                                {% else %}
+                                    <span class="badge-soft status-unavailable">Unavailable</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <img src="{{ i.proof.url }}" class="proof-preview" alt="ID Proof">
+                            </td>
+
+                            <td>
+                                <a href="{% url 'reject' %}?id={{i.user_id}}" 
+                                   class="btn btn-reject d-inline-flex align-items-center"
+                                   onclick="return confirm('Are you sure you want to remove {{ i.user.first_name }} from the staff directory?');">
+                                    <i class="bi bi-trash3 me-1"></i> Remove
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="py-5">
+                                <div class="text-center py-4">
+                                    <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                                    <h5 class="text-white mt-3 fw-bold">No Staff Found</h5>
+                                    <p class="text-muted mb-0">You haven't added any staff members yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

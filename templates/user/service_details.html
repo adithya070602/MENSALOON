@@ -1,0 +1,350 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Ambient Background Animations */
+@keyframes pulseGlow {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.booking-container {
+    padding: 80px 0;
+    background-color: #050507; /* Ultra deep black */
+    color: #fff;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Red Ambient Glow behind the card */
+.booking-container::before {
+    content: '';
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 0%, rgba(0,0,0,0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    animation: pulseGlow 6s infinite alternate ease-in-out;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: rgba(18, 20, 24, 0.75);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 2px solid #ef4444; /* Signature Red Accent */
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(220, 38, 38, 0.05);
+}
+
+/* Left Column Image */
+.row.g-0 > .col-md-6:first-child {
+    overflow: hidden;
+    position: relative;
+}
+
+.service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 100%;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover .service-img {
+    transform: scale(1.05); /* Cinematic zoom on hover */
+}
+
+/* Right Column Content */
+.content-area {
+    padding: 50px 40px;
+}
+
+h1.fw-bold {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: linear-gradient(to right, #ffffff, #9ca3af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+p.text-muted {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Animated Price Tag */
+.price-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    color: transparent;
+    background: linear-gradient(135deg, #ff4b4b, #b91c1c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+    text-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+/* Deep Inset Form Inputs */
+.form-control {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+    color: #f3f4f6 !important;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: rgba(239, 68, 68, 0.6) !important;
+    background-color: rgba(15, 17, 21, 0.9) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+    transform: translateY(-2px);
+}
+
+/* Fix for dark mode calendar icons */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(330deg);
+}
+
+/* System Alert */
+.alert-dark {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    padding: 14px 16px !important;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Glowing Button */
+.btn-book {
+    background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #fff;
+    text-transform: uppercase;
+    box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-book::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg); transition: all 0.6s ease;
+}
+
+.btn-book:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -5px rgba(239, 68, 68, 0.7);
+    border-color: rgba(255,255,255,0.3);
+    color: #fff;
+}
+
+.btn-book:hover::after {
+    left: 200%;
+}
+
+/* Premium Staff Section */
+.staff-section {
+    margin-top: 50px;
+    background: rgba(0,0,0,0.3);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.staff-section h4 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: #e5e7eb;
+}
+
+.staff-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid rgba(239, 68, 68, 0.3);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* Clean Table Overrides */
+.table-bordered { border: none !important; }
+.table-bordered th, .table-bordered td { border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
+
+.table-dark {
+    background: transparent !important;
+    --bs-table-bg: transparent;
+}
+
+.table th {
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding-bottom: 15px;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 15px 10px;
+    color: #e5e7eb;
+    font-size: 0.9rem;
+}
+
+/* Glowing Badges */
+.badge.bg-danger {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    margin: 2px;
+    box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.05);
+}
+
+/* Scrollbar for staff table if it overflows */
+.table-responsive::-webkit-scrollbar { height: 6px; }
+.table-responsive::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+.table-responsive::-webkit-scrollbar-thumb:hover { background: rgba(239,68,68,0.5); }
+</style>
+
+<section class="booking-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="glass-card">
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="{{service.image.url}}" class="service-img">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="content-area">
+                                <h1 class="fw-bold mb-3">{{service.service_name}}</h1>
+                                <p class="text-muted">{{service.description}}</p>
+                                <div class="mb-4">
+                                    <span class="text-muted d-block small">PRICE</span>
+                                    <span class="price-tag">₹{{service.price}}</span>
+                                </div>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="small text-muted mb-1">DATE</label>
+                                            <input type="date" name="date" class="form-control" required min="{{today}}">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small text-muted mb-1">TIME</label>
+                                            <input type="time" name="time" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-dark small border-0 py-2" style="background:#0a0a0a;">
+                                        Staff availability will be checked automatically before confirming booking.
+                                    </div>
+                                    <button type="submit" class="btn-book">CONFIRM BOOKING</button>
+                                </form>
+
+                                <div class="staff-section">
+                                    <h4 class="fw-bold mb-3">Staff Availability</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Staff</th>
+                                                    <th>Specialization</th>
+                                                    <th>Booked Times</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for staff in staff_list %}
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            {% if staff.image %} 
+                                                                <img src="{{staff.image.url}}" class="staff-img">
+                                                            {% endif %}
+                                                            {{staff.user.first_name}}
+                                                        </div>
+                                                    </td>
+                                                    <td>{{staff.specialization}}</td>
+                                                    <td>
+                                                        {% for booking in staff_bookings %}
+                                                            {% if booking.staff.id == staff.id %}
+                                                                <span class="badge bg-danger mb-1">
+                                                                    {{booking.date}} | {{booking.time}}
+                                                                </span>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

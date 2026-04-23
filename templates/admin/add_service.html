@@ -1,0 +1,269 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    /* Premium Background Setup */
+    .ultra-bg {
+        background-color: #0b0c10;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    /* Ambient Glow behind the card */
+    .ultra-bg::before {
+        content: '';
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 0%, rgba(0,0,0,0) 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Glassmorphism Card */
+    .ultra-card {
+        background: rgba(22, 24, 29, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-top: 2px solid #dc2626; /* Matches navbar red */
+        border-radius: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 
+                    0 0 40px rgba(220, 38, 38, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Badge & Typography */
+    .ultra-badge {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        background: rgba(220, 38, 38, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(220, 38, 38, 0.2);
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.1);
+        text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+    }
+
+    .ultra-title {
+        background: linear-gradient(to right, #ffffff, #9ca3af);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    /* 3D Inset Inputs */
+    .input-wrapper {
+        position: relative;
+    }
+    .input-wrapper i {
+        position: absolute;
+        top: 50%;
+        left: 1.25rem;
+        transform: translateY(-50%);
+        color: #4b5563;
+        z-index: 10;
+        font-size: 1.2rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .ultra-input {
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.03) !important;
+        background-color: #0f1115 !important; /* Deep indented background */
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        color: #f3f4f6 !important;
+        padding-left: 3.5rem !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .form-floating label {
+        padding-left: 3.5rem !important;
+        color: #6b7280;
+        transition: all 0.3s ease;
+    }
+
+    /* Focus States - The "Pro" Magic */
+    .ultra-input:focus {
+        border-color: rgba(220, 38, 38, 0.5) !important;
+        background-color: #1a1d24 !important;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 
+                    0 0 0 4px rgba(220, 38, 38, 0.1) !important;
+        transform: translateY(-2px); /* Lifts up slightly on focus */
+    }
+    .ultra-input:focus + label {
+        color: #ef4444;
+    }
+    .input-wrapper:focus-within i {
+        color: #ef4444;
+        transform: translateY(-50%) scale(1.1);
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Dropzone Styling */
+    .ultra-dropzone {
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        background: #0f1115;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        cursor: pointer;
+    }
+    .ultra-dropzone:hover {
+        border-color: #dc2626;
+        background: rgba(220, 38, 38, 0.03);
+    }
+    .ultra-dropzone input[type="file"] {
+        position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2;
+    }
+    .ultra-dropzone i {
+        font-size: 3rem;
+        color: #dc2626;
+        filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.3));
+        transition: transform 0.3s ease;
+    }
+    .ultra-dropzone:hover i {
+        transform: translateY(-5px);
+    }
+
+    /* Submit Button */
+    .ultra-btn {
+        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        border: none;
+        border-radius: 1rem;
+        color: white;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        padding: 1.2rem;
+        box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.4);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .ultra-btn::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg);
+        transition: all 0.6s ease;
+    }
+    .ultra-btn:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: 0 15px 30px -5px rgba(220, 38, 38, 0.6);
+    }
+    .ultra-btn:hover::after {
+        left: 200%;
+    }
+</style>
+
+<div class="container-xxl py-5 d-flex justify-content-center align-items-center ultra-bg" style="min-height: 100vh;">
+    <div class="container">
+        <div class="row g-0 justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="ultra-card p-4 p-md-5">
+
+                    <div class="text-center mb-5">
+                        <span class="d-inline-flex align-items-center py-2 px-4 mb-3 rounded-pill ultra-badge text-uppercase">
+                            <i class="bi bi-gem me-2"></i>Service Management
+                        </span>
+                        <h2 class="ultra-title text-uppercase mb-2">Add New Service</h2>
+                        <p class="text-muted" style="font-size: 0.95rem;">Configure service details to expand your catalog.</p>
+                    </div>
+
+                    {% if message %}
+                    <div class="alert alert-danger alert-dismissible fade show text-center rounded-3 border-0 shadow-sm" style="background: rgba(220, 38, 38, 0.1); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.2);" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ message }}
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+                            
+                            <div class="col-md-6">
+                                <div class="form-floating input-wrapper">
+                                    <i class="bi bi-grid"></i>
+                                    <select name="category" class="form-select ultra-input" id="categorySelect" required>
+                                        <option value="" disabled selected>Select Category</option>
+                                        <option value="Haircut">Haircut</option>
+                                        <option value="Beard">Beard</option>
+                                        <option value="Facial">Facial</option>
+                                        <option value="Spa">Spa</option>
+                                    </select>
+                                    <label for="categorySelect">Category</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating input-wrapper">
+                                    <i class="bi bi-scissors"></i>
+                                    <input type="text" name="service_name" class="form-control ultra-input" id="serviceName" placeholder="Service Name" required>
+                                    <label for="serviceName">Service Name</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating input-wrapper">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    <input type="number" name="price" class="form-control ultra-input" id="servicePrice" placeholder="Price" min="0" required>
+                                    <label for="servicePrice">Price (₹)</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating input-wrapper">
+                                    <i class="bi bi-stopwatch"></i>
+                                    <input type="number" name="duration" class="form-control ultra-input" id="serviceDuration" placeholder="Duration" min="1" required>
+                                    <label for="serviceDuration">Duration (Mins)</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating input-wrapper">
+                                    <i class="bi bi-body-text" style="top: 1.5rem; transform: none;"></i>
+                                    <textarea name="description" class="form-control ultra-input" id="serviceDesc" placeholder="Description" style="height: 120px" required></textarea>
+                                    <label for="serviceDesc">Service Description</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="ultra-dropzone mt-2">
+                                    <i class="bi bi-cloud-upload d-block mb-3"></i>
+                                    <h6 class="text-white mb-2 fw-bold">Upload Service Image</h6>
+                                    <p class="text-muted small mb-0">Drag and drop your file here or click to browse</p>
+                                    <input type="file" name="image" accept="image/*" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-5">
+                                <button class="w-100 ultra-btn" type="submit">
+                                    <i class="bi bi-stars me-2"></i> CREATE NEW SERVICE
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

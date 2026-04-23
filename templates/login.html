@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+    /* Ambient Background Animations */
+    @keyframes pulseGlow {
+        0% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+        100% { transform: translateX(-50%) scale(1.15); opacity: 0.7; }
+    }
+
+    @keyframes floatCard {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Target the main container to act as our deep dark background */
+    .container-xxl {
+        background-color: #050507 !important;
+        font-family: 'Inter', sans-serif;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    /* Ambient Red Glow */
+    .container-xxl::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 0%, rgba(0,0,0,0) 70%);
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        pointer-events: none;
+        animation: pulseGlow 6s infinite alternate ease-in-out;
+    }
+
+    /* Transform .bg-secondary into a Premium Glassmorphism Card */
+    .bg-secondary {
+        background: rgba(18, 20, 24, 0.75) !important;
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-top: 2px solid #ef4444 !important;
+        border-radius: 1.5rem !important;
+        box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 
+                    0 0 50px rgba(220, 38, 38, 0.05) !important;
+        animation: floatCard 6s ease-in-out infinite;
+    }
+
+    /* Transform the Badge (.bg-dark.text-primary) */
+    .bg-dark.text-primary {
+        background: rgba(220, 38, 38, 0.1) !important;
+        color: #ef4444 !important;
+        border: 1px solid rgba(220, 38, 38, 0.2) !important;
+        border-radius: 50px !important;
+        font-size: 0.75rem !important;
+        font-family: 'Inter', sans-serif;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.1);
+        font-weight: 800 !important;
+    }
+
+    /* Transform the Title (h1) */
+    h1.text-uppercase {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        font-size: 3rem; /* Slightly larger for login */
+        letter-spacing: 1.5px;
+        background: linear-gradient(to right, #ffffff, #9ca3af);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    }
+
+    /* Subtitle and Text */
+    p.mb-4 { color: #9ca3af !important; font-size: 1.05rem; }
+    label.text-white { color: #9ca3af !important; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+
+    /* Transform Inputs (.form-control.bg-transparent) */
+    .form-control.bg-transparent {
+        border-radius: 0.75rem !important;
+        border: 1px solid rgba(255, 255, 255, 0.04) !important;
+        background-color: rgba(0, 0, 0, 0.4) !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+        color: #f3f4f6 !important;
+        padding: 1rem !important;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Input Focus State */
+    .form-control.bg-transparent:focus {
+        border-color: rgba(239, 68, 68, 0.6) !important;
+        background-color: rgba(15, 17, 21, 0.9) !important;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 
+                    0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+        transform: translateY(-2px);
+    }
+
+    /* Form Floating Labels Fix */
+    .form-floating > label {
+        color: #6b7280 !important;
+        padding-left: 1rem !important;
+    }
+    .form-control:focus ~ label, 
+    .form-control:not(:placeholder-shown) ~ label {
+        color: #ef4444 !important;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem) !important;
+    }
+
+    /* Checkbox Styling */
+    .form-check-input {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: 0.3s ease;
+    }
+    .form-check-input:checked {
+        background-color: #ef4444;
+        border-color: #ef4444;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+    .form-check-label {
+        color: #9ca3af;
+        font-size: 0.9rem;
+    }
+
+    /* Transform Primary Button */
+    .btn-primary {
+        background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        border-radius: 0.75rem !important;
+        color: white !important;
+        font-weight: 800 !important;
+        font-family: 'Inter', sans-serif;
+        letter-spacing: 2px !important;
+        text-transform: uppercase;
+        box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.5) !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        position: relative;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+    .btn-primary::after {
+        content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg); transition: all 0.6s ease;
+    }
+    .btn-primary:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 20px 40px -5px rgba(239, 68, 68, 0.7) !important;
+        border-color: rgba(255,255,255,0.3) !important;
+    }
+    .btn-primary:hover::after { left: 200%; }
+
+    /* Transform Alert */
+    .alert-danger {
+        background: rgba(239, 68, 68, 0.1) !important;
+        color: #ef4444 !important;
+        border: 1px solid rgba(239, 68, 68, 0.2) !important;
+        border-radius: 0.75rem !important;
+        font-weight: 600;
+        box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.05);
+    }
+
+    /* Links */
+    a.text-primary {
+        color: #ef4444 !important;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding-left: 5px;
+    }
+    a.text-primary:hover {
+        color: #f87171 !important;
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+</style>
+
+<div class="container-xxl py-5 d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="container">
+        <div class="row g-0 justify-content-center">
+
+            <div class="col-lg-6 col-md-8 wow fadeIn" data-wow-delay="0.1s">
+                <div class="bg-secondary p-5">
+
+                    <p class="d-inline-block bg-dark text-primary py-1 px-4 mb-3">Login</p>
+                    <h1 class="text-uppercase mb-4">Welcome Back!</h1>
+                    <p class="mb-4">Please enter your username and password to login.</p>
+
+                    {% if message %}
+                    <div class="alert alert-danger text-center">
+                        {{ message }}
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text" name="username" class="form-control bg-transparent" id="username" placeholder="Username" required>
+                                    <label for="username">Username</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="password" name="password" class="form-control bg-transparent" id="password" placeholder="Password" required>
+                                    <label for="password">Password</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check text-white">
+                                    <input class="form-check-input" type="checkbox" id="remember">
+                                    <label class="form-check-label" for="remember">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">
+                                    Login
+                                </button>
+                            </div>
+
+                            <div class="col-12 text-center mt-3">
+                                <small class="text-white">
+                                    Don't have an account?
+                                    <a href="/register" class="text-primary">Register</a>
+                                </small>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

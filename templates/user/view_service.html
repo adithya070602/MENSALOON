@@ -1,0 +1,255 @@
+{% extends 'user/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    /* Premium Background Setup */
+    .ultra-bg {
+        background-color: #0b0c10;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Ambient Glow */
+    .ultra-bg::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 0%, rgba(0,0,0,0) 70%);
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Section Typography */
+    .section-badge {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        background: rgba(220, 38, 38, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(220, 38, 38, 0.2);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.1);
+    }
+
+    .services-title {
+        font-family: 'Oswald', sans-serif;
+        text-align: center;
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background: linear-gradient(to right, #ffffff 30%, #9ca3af 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Card Architecture */
+    .service-card {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background: #111318;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        height: 420px; /* Fixed height for uniformity */
+        display: block;
+        text-decoration: none;
+    }
+
+    .service-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease, filter 0.5s ease;
+        filter: brightness(0.85);
+    }
+
+    /* Gradient Overlay */
+    .service-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+        background: linear-gradient(to top, rgba(11, 12, 16, 1) 0%, rgba(11, 12, 16, 0.8) 40%, rgba(11, 12, 16, 0) 100%);
+        transition: background 0.5s ease;
+    }
+
+    /* Card Content & Animations */
+    .service-content {
+        transform: translateY(20px);
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .service-name {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+    }
+
+    /* Glassmorphism Meta Pills */
+    .service-meta {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+        opacity: 0.8;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .meta-pill {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e5e7eb;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .price-pill {
+        color: #10b981; /* Premium Emerald */
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    /* Button Styling */
+    .view-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 0.9rem;
+        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0; /* Hidden by default */
+        transform: translateY(15px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Hover Interactions */
+    .service-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px rgba(220, 38, 38, 0.15);
+        border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .service-card:hover .service-img {
+        transform: scale(1.08);
+        filter: brightness(0.5);
+    }
+
+    .service-card:hover .service-overlay {
+        background: linear-gradient(to top, rgba(11, 12, 16, 1) 0%, rgba(11, 12, 16, 0.9) 50%, rgba(11, 12, 16, 0.3) 100%);
+    }
+
+    .service-card:hover .service-content {
+        transform: translateY(0);
+    }
+
+    .service-card:hover .service-meta {
+        opacity: 1;
+    }
+
+    .service-card:hover .view-btn {
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 10px 20px rgba(220, 38, 38, 0.4);
+    }
+
+    .view-btn:hover {
+        background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+        color: white;
+    }
+</style>
+
+<section class="services-section ultra-bg py-5" style="min-height: 100vh;">
+    <div class="container-xxl py-5">
+        
+        <div class="text-center mb-5 pb-4">
+            <span class="section-badge">
+                <i class="bi bi-gem me-2"></i> OUR EXPERTISE
+            </span>
+            <h2 class="services-title">Premium Services</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px; font-size: 1.05rem;">
+                Experience master craftsmanship and unparalleled attention to detail. Select a service below to view details and book your appointment.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            {% for s in services %}
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <a href="{% url 'service_details' %}?id={{s.id}}" class="service-card">
+                    <img src="{{ s.image.url }}" alt="{{ s.service_name }}" class="service-img">
+                    
+                    <div class="service-overlay">
+                        <div class="service-content">
+                            
+                            <h3 class="service-name">{{ s.service_name }}</h3>
+                            
+                            <div class="service-meta">
+                                <span class="meta-pill price-pill">
+                                    <i class="bi bi-tag-fill"></i> ₹{{ s.price }}
+                                </span>
+                                <span class="meta-pill">
+                                    <i class="bi bi-clock-history"></i> {{ s.duration }} Mins
+                                </span>
+                            </div>
+                            
+                            <div class="view-btn">
+                                View Details <i class="bi bi-arrow-right-short fs-5"></i>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-scissors text-muted d-block mb-3" style="font-size: 4rem; opacity: 0.3;"></i>
+                <h4 class="text-white font-family-oswald text-uppercase">Catalog Updating</h4>
+                <p class="text-muted">We are currently curating our premium service list. Check back soon.</p>
+            </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+</section>
+
+{% endblock %}
